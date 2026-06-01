@@ -1,0 +1,57 @@
+import { useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
+
+export default function Login() {
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [show, setShow] = useState(false);
+  const { login } = useAuth();
+  const navigate = useNavigate();
+
+  const submit = async e => {
+    e.preventDefault();
+    const ok = await login(email, password);
+    if (ok) navigate('/dashboard');
+  };
+
+  return (
+    <div className="page-bg" style={{ minHeight: 'calc(100vh - 68px)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '3rem 1.5rem' }}>
+      <div style={{ width: '100%', maxWidth: 420 }}>
+        <div className="card-flat" style={{ padding: '2.5rem' }}>
+          <div style={{ textAlign: 'center', marginBottom: '2rem' }}>
+            <div style={{ width: 72, height: 72, borderRadius: '50%', background: 'linear-gradient(135deg, rgba(106,197,192,0.2), rgba(106,197,192,0.05))', border: '2px solid rgba(106,197,192,0.4)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 1.25rem', boxShadow: '0 0 24px rgba(106,197,192,0.15)' }}>
+              <i className="bi bi-person-circle" style={{ color: '#6ac5c0', fontSize: '2rem' }}></i>
+            </div>
+            <h2 style={{ fontFamily: "'Playfair Display',serif", color: '#fff', fontSize: '1.75rem', fontWeight: 700 }}>Welcome Back</h2>
+            <p style={{ color: 'rgba(226,234,240,0.45)', fontSize: '.88rem', marginTop: '.35rem' }}>Sign in to your account</p>
+          </div>
+
+          <form onSubmit={submit} style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+            <div>
+              <label style={{ display: 'block', color: 'rgba(226,234,240,0.6)', fontSize: '.8rem', marginBottom: '.4rem' }}>Email Address</label>
+              <input type="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="care@zaratherapy.clinic" required className="inp" />
+            </div>
+            <div>
+              <label style={{ display: 'block', color: 'rgba(226,234,240,0.6)', fontSize: '.8rem', marginBottom: '.4rem' }}>Password</label>
+              <div style={{ position: 'relative' }}>
+                <input type={show ? 'text' : 'password'} value={password} onChange={e => setPassword(e.target.value)} placeholder="••••••••" required className="inp" style={{ paddingRight: '2.75rem' }} />
+                <button type="button" onClick={() => setShow(p => !p)} style={{ position: 'absolute', right: '1rem', top: '50%', transform: 'translateY(-50%)', background: 'none', border: 'none', color: 'rgba(226,234,240,0.4)', cursor: 'pointer' }}>
+                  <i className={`bi ${show ? 'bi-eye-slash' : 'bi-eye'}`}></i>
+                </button>
+              </div>
+            </div>
+            <button type="submit" className="btn btn-fill" style={{ width: '100%', justifyContent: 'center', padding: '.75rem', marginTop: '.5rem' }}>
+              Sign In <i className="bi bi-arrow-right"></i>
+            </button>
+          </form>
+
+          <p style={{ textAlign: 'center', color: 'rgba(226,234,240,0.4)', fontSize: '.85rem', marginTop: '1.5rem' }}>
+            Don't have an account?{' '}
+            <Link to="/signup" style={{ color: '#6ac5c0', textDecoration: 'none', fontWeight: 600 }}>Sign Up</Link>
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+}
